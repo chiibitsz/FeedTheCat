@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d1gs1nb3mfswc"]
+
+[ext_resource type="Script" uid="uid://da05lo31dncib" path="res://arrow.gd" id="1_2ndhl"]
+[ext_resource type="Texture2D" uid="uid://dtduuk6jop5ya" path="res://bedroom/arrow.png" id="2_acd0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svgah"]
+size = Vector2(66, 66)
+
+[node name="Arrow" type="Area2D" unique_id=1606148460]
+script = ExtResource("1_2ndhl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=568081266]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.70249945, 0.7)
+texture = ExtResource("2_acd0x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775029417]
+shape = SubResource("RectangleShape2D_svgah")

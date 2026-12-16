@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://qwq6rw2iomta"]
+
+[ext_resource type="Script" uid="uid://bv34jw6uwe4ta" path="res://bedroom.gd" id="1_jsdaq"]
+[ext_resource type="Texture2D" uid="uid://ppf2trk3npbh" path="res://bedroom/shelf.png" id="2_jsdaq"]
+[ext_resource type="Texture2D" uid="uid://mc3nyxa1v86k" path="res://bedroom/candles.png" id="3_w5t4u"]
+[ext_resource type="Script" uid="uid://4hota85yb1nw" path="res://lamp.gd" id="4_mypif"]
+[ext_resource type="Texture2D" uid="uid://cvwngtonrwfc2" path="res://bedroom/lamp.png" id="5_4cxt4"]
+[ext_resource type="Texture2D" uid="uid://c6n88ec0au71i" path="res://bedroom/bed.png" id="6_mypif"]
+[ext_resource type="Texture2D" uid="uid://drimcqwm2w8eo" path="res://bedroom/candy.png" id="7_jmrrn"]
+[ext_resource type="Texture2D" uid="uid://1ufgw8lvhm46" path="res://bedroom/desk.png" id="8_idwqv"]
+[ext_resource type="Texture2D" uid="uid://cd5qxyy7ehqgi" path="res://bedroom/jar.png" id="9_wg413"]
+[ext_resource type="Script" uid="uid://realyi12xb2e" path="res://cat.gd" id="10_i3jm5"]
+[ext_resource type="Texture2D" uid="uid://cbx7vdc1x1t33" path="res://bedroom/cat.png" id="11_5a4y0"]
+[ext_resource type="Texture2D" uid="uid://xym6pa74lsdl" path="res://bedroom/catyawn.png" id="12_mv7p4"]
+[ext_resource type="PackedScene" uid="uid://d1gs1nb3mfswc" path="res://arrow.tscn" id="13_i3jm5"]
+[ext_resource type="Texture2D" uid="uid://ckwdu41811j0d" path="res://bedroom/virginmary.png" id="14_w5t4u"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_3vnxq"]
+size = Vector2(800, 600)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w48qg"]
+load_path = "res://.godot/imported/background.png-1fdba8b6a966ce2c2ffc607f7c096e95.ctex"
+
+[sub_resource type="QuadMesh" id="QuadMesh_svgah"]
+size = Vector2(200, 150)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vndd3"]
+size = Vector2(70, 100)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svgah"]
+radius = 52.0
+height = 104.0
+
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+colors = PackedColorArray(1, 1, 1, 1, 0.2520276, 0.25202766, 0.25202763, 0.29803923)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_svgah"]
+gradient = SubResource("Gradient_vivmo")
+width = 800
+height = 600
+fill = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_vwlmr"]
+size = Vector2(540, 300)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vndd3"]
+radius = 31.0
+height = 100.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_r8pni"]
+size = Vector2(200, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vndd3"]
+size = Vector2(114, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_svgah"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_5a4y0")
+}],
+"loop": 1,
+"name": &"cat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_mv7p4")
+}],
+"loop": 1,
+"name": &"yawn",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwlmr"]
+size = Vector2(112, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4cxt4"]
+size = Vector2(122, 163.75)
+
+[node name="Bedroom" type="Node" unique_id=1903693376]
+script = ExtResource("1_jsdaq")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=153905441]
+visible = false
+color = Color(0.019607844, 0.02745098, 0.05882353, 1)
+
+[node name="Background" type="MeshInstance2D" parent="." unique_id=1598022222]
+position = Vector2(400, 300)
+rotation = -3.1415927
+mesh = SubResource("QuadMesh_3vnxq")
+texture = SubResource("CompressedTexture2D_w48qg")
+
+[node name="Shelf" type="MeshInstance2D" parent="." unique_id=78878494]
+position = Vector2(364.00003, 204)
+rotation = -3.1415927
+scale = Vector2(1.629, 1)
+mesh = SubResource("QuadMesh_svgah")
+texture = ExtResource("2_jsdaq")
+
+[node name="Candles" type="MeshInstance2D" parent="." unique_id=1463745829]
+position = Vector2(450, 104)
+scale = Vector2(-1, -1)
+mesh = SubResource("QuadMesh_vndd3")
+texture = ExtResource("3_w5t4u")
+
+[node name="Lamp" type="Area2D" parent="." unique_id=1352284877]
+script = ExtResource("4_mypif")
+
+[node name="Sprite2D" type="Sprite2D" parent="Lamp" unique_id=1750548119]
+position = Vector2(59, 261.00003)
+scale = Vector2(1, 0.859375)
+texture = ExtResource("5_4cxt4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lamp" unique_id=451144115]
+position = Vector2(58, 92)
+shape = SubResource("CapsuleShape2D_svgah")
+
+[node name="PointLight2D" type="PointLight2D" parent="Lamp" unique_id=1736481936]
+visible = false
+position = Vector2(399.99997, 300)
+scale = Vector2(0.8333332, 0.8333334)
+color = Color(0.7410003, 0.7108149, 0.5195855, 1)
+energy = 4.53
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_svgah")
+texture_scale = 1.2
+
+[node name="Bed" type="MeshInstance2D" parent="." unique_id=44358785]
+position = Vector2(271, 446)
+scale = Vector2(-1, -1)
+mesh = SubResource("QuadMesh_vwlmr")
+texture = ExtResource("6_mypif")
+
+[node name="Candy" type="Area2D" parent="." unique_id=1738032211]
+
+[node name="Sprite2D" type="Sprite2D" parent="Candy" unique_id=756048238]
+position = Vector2(668, 327)
+texture = ExtResource("7_jmrrn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candy" unique_id=2102554656]
+position = Vector2(670, 333)
+shape = SubResource("CapsuleShape2D_vndd3")
+
+[node name="Drawer" type="MeshInstance2D" parent="." unique_id=1570912046]
+position = Vector2(666, 464)
+scale = Vector2(-1, -1)
+mesh = SubResource("QuadMesh_r8pni")
+texture = ExtResource("8_idwqv")
+
+[node name="Jars" type="Area2D" parent="." unique_id=332793042]
+
+[node name="Sprite2D" type="Sprite2D" parent="Jars" unique_id=1262843001]
+position = Vector2(300, 105)
+texture = ExtResource("9_wg413")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jars" unique_id=40018826]
+position = Vector2(299, 106)
+shape = SubResource("RectangleShape2D_vndd3")
+
+[node name="Cat" type="Area2D" parent="." unique_id=405614598]
+script = ExtResource("10_i3jm5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Cat" unique_id=568113706]
+position = Vector2(294, 407)
+scale = Vector2(1.19, 1.04)
+sprite_frames = SubResource("SpriteFrames_svgah")
+animation = &"cat"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cat" unique_id=1843097707]
+position = Vector2(295, 403)
+shape = SubResource("RectangleShape2D_vwlmr")
+
+[node name="ArrowToHallway" parent="." unique_id=1606148460 instance=ExtResource("13_i3jm5")]
+position = Vector2(755, 551)
+target_room = "uid://kos4r5df6epe"
+
+[node name="VirginMary" type="Area2D" parent="." unique_id=1268000966]
+
+[node name="Sprite2D" type="Sprite2D" parent="VirginMary" unique_id=1150410164]
+position = Vector2(665.00006, 140)
+scale = Vector2(1.2251909, 1.2740113)
+texture = ExtResource("14_w5t4u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VirginMary" unique_id=1954383802]
+position = Vector2(667, 142.125)
+shape = SubResource("RectangleShape2D_4cxt4")

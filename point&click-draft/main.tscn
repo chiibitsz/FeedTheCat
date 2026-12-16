@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://iyig55khx5d4"]
+
+[node name="Main" type="Node" unique_id=296948360]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1334282003]
+anchor_mode = 0
